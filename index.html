@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de produção</title>
+<meta name="claude:search" content="Formulário de relatório de produção de turma de campo, com data, município, projeto, supervisor, turma, placa, turno, cavas, postes, rede AT, rede BT, estruturas N1 a CE4 e observações. Ao preencher, a página monta a mensagem formatada com negrito e emojis e abre o WhatsApp com o texto pronto, ou copia o texto. Visual de obra, amarelo de sinalização e asfalto, com prévia em balão de conversa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: prático, de canteiro de obra — rápido de preencher no celular, no fim do turno.
+   IDEA: a prancheta de apontamento da turma + a placa de sinalização amarela.
+   PICTURE: o próprio formulário, e ao lado o balão do WhatsApp montando a mensagem ao vivo.
+   COLOUR and TYPE: amarelo sinalização, asfalto, laranja de alerta; Barlow Condensed nos títulos, Barlow no corpo.
+   LAYOUT: faixa amarela com listras; formulário em uma coluna; prévia fixa à direita acima de 900px, embaixo no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe6,#141513);--card:light-dark(#fff,#1f211e);--ink:light-dark(#1d1f1c,#efede6);--mute:light-dark(#62655e,#a3a69d);--line:light-dark(#d6d4cc,#353832);--yel:#f5b800;--asf:#1d1f1c;--org:light-dark(#c44a0a,#ff8a3d);--bub:light-dark(#d9fdd3,#144d37);--chat:light-dark(#efe7dd,#0b141a)}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#ecebe6;--card:#fff;--ink:#1d1f1c;--mute:#62655e;--line:#d6d4cc;--org:#c44a0a;--bub:#d9fdd3;--chat:#efe7dd}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--yel);color:var(--asf);padding:22px max(5vw,16px) 26px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--asf) 0 14px,var(--yel) 14px 28px)}
+.top h1{font-size:clamp(32px,6vw,48px);text-wrap:balance}
+.top p{margin:4px 0 0;font-weight:500;max-width:62ch}
+</style>
+<header class="top">
+  <h1>🚧 Relatório de produção</h1>
+  <p>Preencha no fim do turno e toque em <b>Enviar no WhatsApp</b>: a mensagem já sai formatada. Os dados fixos da turma ficam guardados neste aparelho.</p>
+</header>
+
+<style>
+.nav{margin:16px max(4vw,14px) 0;padding:14px 16px;border-radius:12px;background:#fff3cd;color:#3d2e00;border:2px solid var(--yel);font-weight:500;max-width:1240px}
+.nav b{font-weight:700}
+@media(min-width:1290px){.nav{margin-inline:auto}}
+</style>
+<div class="nav" id="avisoNav" role="alert"><b>⚠️ O formulário não está funcionando nesta tela.</b> Você abriu o arquivo numa pré-visualização que não roda o formulário. Abra no navegador: no Android, toque no menu ⋮ e escolha abrir no Chrome; no iPhone, use o link da página no Safari.</div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 120px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-bottom:48px}.side{position:sticky;top:16px;align-self:start}}
+fieldset{border:0;margin:0 0 18px;padding:18px;background:var(--card);border-radius:12px;border:1px solid var(--line)}
+legend{float:left;width:100%;font:700 22px/1.1 "Barlow Condensed",sans-serif;margin-bottom:12px;padding:0}
+legend+*{clear:both}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 11px;min-height:44px}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--yel);outline-offset:1px;border-color:var(--asf)}
+.full{grid-column:1/-1}
+#g-estruturas,#g-cavas,#g-postes{grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px 16px}
+#g-redeat,#g-redebt{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px 16px}
+.n2{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink)}
+.n2 input{width:3.6em;flex:none;margin:0;text-align:center;font-weight:600;padding:8px 4px}
+.n4 input{width:5.2em}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<main class="wrap">
+<form id="f" autocomplete="off">
+  <fieldset>
+    <legend>Equipe e local</legend>
+    <div class="g">
+      <label>📆 Data<input type="date" id="data"></label>
+      <label>📍 Município<input id="municipio" data-fixo></label>
+      <label>🚜 Projeto<input id="projeto" data-fixo></label>
+      <label>👷 Supervisor<input id="supervisor" data-fixo></label>
+      <label>👷 Turma<input id="turma" data-fixo></label>
+      <label>🚗 Placa do veículo<input id="placa" data-fixo style="text-transform:uppercase"></label>
+      <label>🕘 Início do turno<input type="time" id="inicio" data-fixo></label>
+      <label>🕧 Final do turno<input type="time" id="fim"></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>📌 Cavas</legend>
+    <div class="g" id="g-cavas"></div>
+  </fieldset>
+  <fieldset>
+    <legend>📌 Postes</legend>
+    <div class="g" id="g-postes"></div>
+  </fieldset>
+  <fieldset>
+    <legend>📌 Rede AT (metros)</legend>
+    <div class="g" id="g-redeat"></div>
+  </fieldset>
+  <fieldset>
+    <legend>📌 Rede BT (metros)</legend>
+    <div class="g" id="g-redebt"></div>
+  </fieldset>
+  <fieldset>
+    <legend>📌 Estruturas</legend>
+    <div class="g" id="g-estruturas"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Fechamento</legend>
+    <div class="g">
+      <label class="full">📝 Notas<textarea id="notas"></textarea></label>
+      <label class="full">✒️ Observações<textarea id="obs"></textarea></label>
+      <label>📷 Câmera<select id="camera"><option value="">—</option><option>sim</option><option>não</option></select></label>
+      <label>📱 GPM<select id="gpm"><option value="">—</option><option>sim</option><option>não</option></select></label>
+    </div>
+  </fieldset>
+
+  <style>
+  .ev-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn.ev{background:var(--yel);border-color:var(--yel);color:var(--asf);flex:1 1 220px}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+  .thumbs:empty,[hidden]{display:none!important}
+  .th{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+  .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .th button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+  </style>
+  <fieldset>
+    <legend>📷 Baixar evidências</legend>
+    <div class="ev-top">
+      <button class="btn ev" type="button" id="bFotos">Abrir galeria</button>
+    </div>
+    <p class="hint" id="evInfo">Nenhuma imagem selecionada.</p>
+    <p class="hint">Com fotos escolhidas, o botão verde envia o relatório e as fotos juntos.</p>
+    <div class="thumbs" id="thumbs"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Opções</legend>
+    <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="ocultar" data-fixo checked style="width:22px;min-height:22px;margin:0"> Não mostrar itens de produção vazios</label>
+  </fieldset>
+</form>
+<input type="file" id="fotos" accept="image/*" multiple hidden>
+
+<style>
+.side h2{font-size:24px;margin-bottom:10px}
+.chat{background:var(--chat);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.bub{background:var(--bub);border-radius:10px 10px 2px 10px;padding:10px 12px;white-space:pre-wrap;font:15px/1.45 system-ui,sans-serif;overflow-wrap:anywhere;max-height:62vh;overflow-y:auto;box-shadow:0 1px 1px rgba(0,0,0,.15)}
+.bub b{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{flex:1 1 160px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--asf);background:transparent;color:var(--ink)}
+:root:not([data-theme=light]) .btn{border-color:var(--line)}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+.btn:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn.small{flex:0 1 auto;min-height:44px;font-size:15px;border-color:var(--line);color:var(--mute)}
+#msg{min-height:22px;font-size:14px;color:var(--org);margin-top:8px}
+.bar{display:none}
+@media(max-width:899px){.bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:5}.bar .btn{flex:1}}
+</style>
+<aside class="side">
+  <h2>Prévia da mensagem</h2>
+  <div class="chat"><div class="bub" id="prev"></div></div>
+  <div class="acts">
+    <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+    <button class="btn" type="button" id="limpar">Limpar relatório</button>
+  </div>
+  <div id="msg" role="status"></div>
+</aside>
+</main>
+
+<div class="bar">
+  <a class="btn wa" id="wa2" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  <button class="btn" type="button" id="limpar2">Limpar</button>
+</div>
+
+<script>
+{
+const grupos={
+  cavas:{t:"CAVAS",itens:[["cav_sim","Cava Simples"],["cav_roc","Cava Em Rocha"],["cav_est","Cavas Estai"],["cav_obs","Observação","texto"]]},
+  postes:{t:"POSTES",itens:[["pos_pri","Postes Primário"],["pos_sec","Postes Secundário"],["pos_atr","Postes AT Retirados"],["pos_btr","Postes BT Retirados"],["pos_dis","Postes Distribuídos"],["pos_obs","Observação","texto"]]},
+  redeat:{t:"REDE AT",itens:[["at_cca4","MTs Condutor Nu CCA 4","m"],["at_cc70","MTs Cabo Coberto 70mm","m"],["at_cc70m","MTs Cabo Coberto Acima 70mm","m"],["at_obs","Observação","texto"]]},
+  redebt:{t:"REDE BT",itens:[["bt_mx3570","MTs Cabo Multiplex 35 A 70","m"],["bt_mx25","MTs Cabo Multiplex 25 mm","m"],["bt_obs","Observação","texto"]]},
+  estruturas:{t:"ESTRUTURAS",itens:[["e_n1","N1"],["e_n3","N3"],["e_n33","N33"],["e_n4","N4"],["e_ce1","CE1"],["e_ce2","CE2"],["e_ce3","CE3"],["e_ce4","CE4"],["e_banc","BANCADA"],["e_plat","PLATAFORMA P/REGULADOR"]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(const k in grupos){
+  document.getElementById("g-"+k).innerHTML=grupos[k].itens.map(([id,n,tp])=>
+    tp==="texto"?`<label class="full">${esc(n)}<input id="${id}"></label>`
+    :`<label class="n2${tp==="m"?" n4":""}">${esc(n)}<input id="${id}" inputmode="numeric" maxlength="${tp==="m"?4:2}" pattern="[0-9]*"></label>`).join("");
+}
+const $=id=>document.getElementById(id);
+const f=$("f");
+const KEY="relprod_v1";
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fmtData=v=>{if(!v)return"";const[a,m,d]=v.split("-");return d+"/"+m+"/"+a.slice(2)};
+const v=id=>{const e=$(id);return e.type==="checkbox"?e.checked:e.value.trim()};
+
+function texto(){
+  const oc=v("ocultar");
+  const L=[];
+  const linha=(emo,rot,val)=>L.push(`${emo} *${rot}:* ${val}`.trimEnd());
+  L.push("*🚧 RELATÓRIO DE PRODUÇÃO*","");
+  linha("📆","Data",fmtData(v("data")));
+  linha("📍","Município",v("municipio"));
+  linha("🚜","Projeto",v("projeto"));
+  linha("👷‍♂️","Supervisor",v("supervisor"));
+  linha("👷🏼‍♂","Turma",v("turma"));
+  linha("🚗","Placa do Veículo",v("placa").toUpperCase());
+  L.push("");
+  linha("🕘","Início do Turno",v("inicio"));
+  linha("🕧","Final do Turno",v("fim"));
+  for(const k in grupos){
+    const it=grupos[k].itens.filter(([id])=>!oc||v(id));
+    if(!it.length)continue;
+    L.push("",`📌 *${grupos[k].t}*`);
+    for(const[id,n]of it)L.push(`- ${n}: ${v(id)}`.trimEnd());
+  }
+  L.push("");
+  linha("📝","Notas",v("notas"));
+  L.push("");
+  linha("✒️","Observações",v("obs"));
+  L.push("");
+  linha("📷","Câmera",v("camera"));
+  linha("📱","GPM",v("gpm"));
+  return L.join("\n");
+}
+function prevHtml(t){return esc(t).replace(/\*([^*\n]+)\*/g,"<b>$1</b>")}
+function link(t){
+  return "https://api.whatsapp.com/send?text="+encodeURIComponent(t);
+}
+function salvar(){
+  try{const o={};for(const e of f.elements)if(e.id)o[e.id]=e.type==="checkbox"?e.checked:e.value;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function render(){
+  const t=texto();
+  $("prev").innerHTML=prevHtml(t);
+  $("wa").href=$("wa2").href=link(t);
+  salvar();
+}
+function carregar(){
+  let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+  if(o)for(const id in o){const e=$(id);if(!e)continue;if(e.type==="checkbox")e.checked=!!o[id];else e.value=o[id]}
+  if(!$("data").value)$("data").value=hoje();
+  if(!$("inicio").value)$("inicio").value="07:30";
+}
+function aviso(s){$("msg").textContent=s;clearTimeout(aviso.t);aviso.t=setTimeout(()=>$("msg").textContent="",3500)}
+let conf=0;
+function limpar(){
+  const bs=[$("limpar"),$("limpar2")];
+  if(!conf){conf=1;bs.forEach(b=>b.textContent="Toque de novo para limpar");clearTimeout(limpar.t);limpar.t=setTimeout(()=>{conf=0;$("limpar").textContent="Limpar relatório";$("limpar2").textContent="Limpar"},3000);return}
+  conf=0;clearTimeout(limpar.t);
+  for(const e of f.elements){if(!e.id||e.hasAttribute("data-fixo"))continue;e.value=""}
+  $("data").value=hoje();
+  fotos=[];etapa=0;mostrarFotos();
+  $("limpar").textContent="Limpar relatório";$("limpar2").textContent="Limpar";
+  render();aviso("Relatório limpo. Dados da turma mantidos.");
+}
+f.addEventListener("input",e=>{const t=e.target;if(t.closest&&t.closest(".n2")){const d=t.value.replace(/\D/g,"").slice(0,t.maxLength>0?t.maxLength:2);if(d!==t.value)t.value=d}render()});
+f.addEventListener("change",render);
+f.addEventListener("submit",e=>e.preventDefault());
+$("limpar").addEventListener("click",limpar);
+$("limpar2").addEventListener("click",limpar);
+
+let fotos=[],etapa=0;
+const podeComp=fs=>{try{return !!(navigator.canShare&&navigator.canShare({files:fs}))}catch(e){return false}};
+function mostrarFotos(){
+  for(const o of $("thumbs").querySelectorAll("img"))URL.revokeObjectURL(o.src);
+  $("thumbs").innerHTML="";
+  fotos.forEach((fl,i)=>{
+    const d=document.createElement("div");d.className="th";
+    const im=document.createElement("img");im.src=URL.createObjectURL(fl);im.alt="Evidência "+(i+1);
+    const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Remover imagem "+(i+1));
+    x.addEventListener("click",()=>{fotos.splice(i,1);mostrarFotos()});
+    d.append(im,x);$("thumbs").appendChild(d);
+  });
+  const n=fotos.length;
+  $("evInfo").textContent=n?`${n} ${n>1?"imagens selecionadas":"imagem selecionada"}.`:"Nenhuma imagem selecionada.";
+  if(!n)etapa=0;
+  rotulo();
+}
+function rotulo(){
+  const t=fotos.length?"Enviar relatório + fotos":"Enviar no WhatsApp";
+  $("wa").textContent=$("wa2").textContent=t;
+}
+$("bFotos").addEventListener("click",()=>$("fotos").click());
+$("fotos").addEventListener("change",e=>{
+  fotos=fotos.concat([...e.target.files].filter(x=>x.type.startsWith("image/")));
+  e.target.value="";mostrarFotos();
+});
+async function enviar(e){
+  if(!fotos.length)return;
+  const t=texto();
+  if(!podeComp(fotos)){$("evInfo").textContent="Este navegador não envia fotos daqui. O relatório abriu no WhatsApp: anexe as fotos pela galeria.";return}
+  e.preventDefault();
+  try{navigator.clipboard.writeText(t).catch(()=>{})}catch(_){}
+  try{await navigator.share({files:fotos,text:t});$("evInfo").textContent="Enviado. Se o texto não aparecer no WhatsApp, ele foi copiado: é só colar na conversa."}
+  catch(err){if(err&&err.name!=="AbortError")$("evInfo").textContent="Não foi possível enviar as fotos daqui. No WhatsApp, anexe as fotos pela galeria."}
+}
+$("wa").addEventListener("click",enviar);
+$("wa2").addEventListener("click",enviar);
+carregar();
+render();
+const ua=navigator.userAgent||"";
+if(location.protocol!=="https:"&&/; wv\)|WhatsApp|FBAN|FBAV|Instagram/i.test(ua)){
+  $("avisoNav").innerHTML="<b>⚠️ Abra no navegador para enviar.</b> Você está vendo o formulário dentro do WhatsApp, que bloqueia o botão de envio. Toque no menu <b>⋮</b> no canto de cima e escolha abrir no navegador ou no Chrome. Se não tiver essa opção, baixe o arquivo e abra pelo app Arquivos com o Chrome.";
+}else{$("avisoNav").hidden=true}
+}
+</script>
+</body>
+</html>
