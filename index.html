@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relatório de produção</title>
 <meta name="claude:search" content="Formulário de relatório de produção de turma de campo, com data, município, projeto, supervisor, turma, placa, turno, cavas, postes, rede AT, rede BT, estruturas N1 a CE4 e observações. Ao preencher, a página monta a mensagem formatada com negrito e emojis e abre o WhatsApp com o texto pronto, ou copia o texto. Visual de obra, amarelo de sinalização e asfalto, com prévia em balão de conversa.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f5b800">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Relatório">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +41,13 @@ h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0
 <header class="top">
   <h1>🚧 Relatório de produção</h1>
   <p>Preencha no fim do turno e toque em <b>Enviar no WhatsApp</b>: a mensagem já sai formatada. Os dados fixos da turma ficam guardados neste aparelho.</p>
+  <style>
+  .inst{margin-top:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--asf);background:var(--asf);color:var(--yel);font:600 16px Barlow,sans-serif;cursor:pointer}
+  .inst:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .ios{margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.75);color:var(--asf);font-weight:500;max-width:62ch}
+  </style>
+  <button class="inst" type="button" id="bInst" hidden>📲 Instalar no celular</button>
+  <div class="ios" id="iosInst" hidden>No iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta para cima, na barra do Safari) e depois em <b>Adicionar à Tela de Início</b>.</div>
 </header>
 
 <style>
@@ -296,6 +311,20 @@ const ua=navigator.userAgent||"";
 if(location.protocol!=="https:"&&/; wv\)|WhatsApp|FBAN|FBAV|Instagram/i.test(ua)){
   $("avisoNav").innerHTML="<b>⚠️ Abra no navegador para enviar.</b> Você está vendo o formulário dentro do WhatsApp, que bloqueia o botão de envio. Toque no menu <b>⋮</b> no canto de cima e escolha abrir no navegador ou no Chrome. Se não tiver essa opção, baixe o arquivo e abra pelo app Arquivos com o Chrome.";
 }else{$("avisoNav").hidden=true}
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let pedido=null;
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedido=e;if(!standalone)$("bInst").hidden=false});
+addEventListener("appinstalled",()=>{$("bInst").hidden=true;pedido=null});
+if(!standalone&&ios&&location.protocol==="https:")$("bInst").hidden=false;
+$("bInst").addEventListener("click",async()=>{
+  if(pedido){pedido.prompt();try{await pedido.userChoice}catch(_){}pedido=null;$("bInst").hidden=true}
+  else $("iosInst").hidden=!$("iosInst").hidden;
+});
+
 }
 </script>
 </body>
