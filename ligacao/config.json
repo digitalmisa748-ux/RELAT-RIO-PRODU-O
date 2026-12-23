@@ -1,0 +1,185 @@
+{
+ "titulo": "🔌 LIGAÇÃO DE CLIENTE",
+ "secoes": [
+  {
+   "id": "s1",
+   "titulo": "Equipe e local",
+   "emoji": "",
+   "msg": false,
+   "campos": [
+    {
+     "id": "data",
+     "rotulo": "Data",
+     "emoji": "📆",
+     "tipo": "data"
+    },
+    {
+     "id": "municipio",
+     "rotulo": "Município",
+     "emoji": "📍",
+     "tipo": "texto",
+     "fixo": true
+    },
+    {
+     "id": "nota",
+     "rotulo": "Nota / OS",
+     "emoji": "📄",
+     "tipo": "texto"
+    },
+    {
+     "id": "supervisor",
+     "rotulo": "Supervisor",
+     "emoji": "👷‍♂️",
+     "tipo": "texto",
+     "fixo": true
+    },
+    {
+     "id": "turma",
+     "rotulo": "Turma",
+     "emoji": "👷🏼‍♂",
+     "tipo": "texto",
+     "fixo": true
+    },
+    {
+     "id": "placa",
+     "rotulo": "Placa do Veículo",
+     "emoji": "🚗",
+     "tipo": "texto",
+     "fixo": true
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "titulo": "Turno",
+   "emoji": "",
+   "msg": false,
+   "campos": [
+    {
+     "id": "inicio",
+     "rotulo": "Início do Turno",
+     "emoji": "🕘",
+     "tipo": "hora",
+     "fixo": true
+    },
+    {
+     "id": "fim",
+     "rotulo": "Final do Turno",
+     "emoji": "🕧",
+     "tipo": "hora"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "titulo": "CLIENTE",
+   "emoji": "📌",
+   "msg": true,
+   "campos": [
+    {
+     "id": "cli_nome",
+     "rotulo": "Nome do Cliente",
+     "tipo": "texto"
+    },
+    {
+     "id": "cli_uc",
+     "rotulo": "UC / Conta Contrato",
+     "tipo": "numero",
+     "digitos": 12
+    },
+    {
+     "id": "cli_end",
+     "rotulo": "Endereço",
+     "tipo": "texto"
+    },
+    {
+     "id": "cli_coord",
+     "rotulo": "Coordenadas",
+     "tipo": "texto"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "titulo": "LIGAÇÃO",
+   "emoji": "📌",
+   "msg": true,
+   "campos": [
+    {
+     "id": "lig_tipo",
+     "rotulo": "Tipo de Ligação",
+     "tipo": "escolha",
+     "opcoes": [
+      "Monofásica",
+      "Bifásica",
+      "Trifásica"
+     ]
+    },
+    {
+     "id": "lig_med",
+     "rotulo": "Nº do Medidor",
+     "tipo": "texto"
+    },
+    {
+     "id": "lig_leit",
+     "rotulo": "Leitura Inicial",
+     "tipo": "numero",
+     "digitos": 6
+    },
+    {
+     "id": "lig_lacre",
+     "rotulo": "Lacres",
+     "tipo": "texto"
+    },
+    {
+     "id": "lig_ramal",
+     "rotulo": "MTs Ramal de Ligação",
+     "tipo": "numero",
+     "digitos": 3
+    },
+    {
+     "id": "lig_poste",
+     "rotulo": "Poste de Derivação",
+     "tipo": "texto"
+    },
+    {
+     "id": "lig_obs",
+     "rotulo": "Observação",
+     "tipo": "longo"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "titulo": "Fechamento",
+   "emoji": "",
+   "msg": false,
+   "campos": [
+    {
+     "id": "notas",
+     "rotulo": "Notas",
+     "emoji": "📝",
+     "tipo": "longo"
+    },
+    {
+     "id": "obs",
+     "rotulo": "Observações",
+     "emoji": "✒️",
+     "tipo": "longo"
+    },
+    {
+     "id": "camera",
+     "rotulo": "Câmera",
+     "emoji": "📷",
+     "tipo": "simnao"
+    },
+    {
+     "id": "gpm",
+     "rotulo": "GPM",
+     "emoji": "📱",
+     "tipo": "simnao"
+    }
+   ]
+  }
+ ]
+}
