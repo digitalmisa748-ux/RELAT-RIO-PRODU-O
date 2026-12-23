@@ -21,8 +21,8 @@
      "fixo": true
     },
     {
-     "id": "nota",
-     "rotulo": "Nota / OS",
+     "id": "projeto",
+     "rotulo": "Projeto",
      "emoji": "📄",
      "tipo": "texto"
     },
@@ -71,113 +71,45 @@
    ]
   },
   {
-   "id": "s3",
-   "titulo": "CLIENTE",
-   "emoji": "📌",
-   "msg": true,
-   "campos": [
-    {
-     "id": "cli_nome",
-     "rotulo": "Nome do Cliente",
-     "tipo": "texto"
-    },
-    {
-     "id": "cli_uc",
-     "rotulo": "UC / Conta Contrato",
-     "tipo": "numero",
-     "digitos": 12
-    },
-    {
-     "id": "cli_end",
-     "rotulo": "Endereço",
-     "tipo": "texto"
-    },
-    {
-     "id": "cli_coord",
-     "rotulo": "Coordenadas",
-     "tipo": "texto"
-    }
-   ]
-  },
-  {
    "id": "s4",
    "titulo": "LIGAÇÃO",
    "emoji": "📌",
    "msg": true,
    "campos": [
     {
-     "id": "lig_tipo",
-     "rotulo": "Tipo de Ligação",
-     "tipo": "escolha",
-     "opcoes": [
-      "Monofásica",
-      "Bifásica",
-      "Trifásica"
-     ]
-    },
-    {
-     "id": "lig_med",
-     "rotulo": "Nº do Medidor",
-     "tipo": "texto"
-    },
-    {
-     "id": "lig_leit",
-     "rotulo": "Leitura Inicial",
+     "id": "lig_lpt",
+     "rotulo": "Ligação Interna - LPT",
      "tipo": "numero",
-     "digitos": 6
-    },
-    {
-     "id": "lig_lacre",
-     "rotulo": "Lacres",
-     "tipo": "texto"
+     "digitos": 2
     },
     {
      "id": "lig_ramal",
-     "rotulo": "MTs Ramal de Ligação",
+     "rotulo": "Ramal",
      "tipo": "numero",
-     "digitos": 3
+     "digitos": 2
     },
     {
-     "id": "lig_poste",
-     "rotulo": "Poste de Derivação",
-     "tipo": "texto"
+     "id": "lig_med",
+     "rotulo": "Medidor",
+     "tipo": "numero",
+     "digitos": 2
+    },
+    {
+     "id": "lig_kits",
+     "rotulo": "Kits",
+     "tipo": "numero",
+     "digitos": 2
+    },
+    {
+     "id": "lig_cli",
+     "rotulo": "Cliente Ligado",
+     "tipo": "numero",
+     "digitos": 2
     },
     {
      "id": "lig_obs",
      "rotulo": "Observação",
      "tipo": "longo"
-    }
-   ]
-  },
-  {
-   "id": "s5",
-   "titulo": "Fechamento",
-   "emoji": "",
-   "msg": false,
-   "campos": [
-    {
-     "id": "notas",
-     "rotulo": "Notas",
-     "emoji": "📝",
-     "tipo": "longo"
-    },
-    {
-     "id": "obs",
-     "rotulo": "Observações",
-     "emoji": "✒️",
-     "tipo": "longo"
-    },
-    {
-     "id": "camera",
-     "rotulo": "Câmera",
-     "emoji": "📷",
-     "tipo": "simnao"
-    },
-    {
-     "id": "gpm",
-     "rotulo": "GPM",
-     "emoji": "📱",
-     "tipo": "simnao"
     }
    ]
   }
